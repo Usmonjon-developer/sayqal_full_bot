@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<div class="page-container">
+    <!-- HEADER DESKTOP-->
+    {% include 'userbar.html' %}
+    <!-- HEADER DESKTOP-->
+
+    <!-- MAIN CONTENT-->
+    <div class="main-content">
+        <div class="section__content section__content--p30">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="overview-wrap">
+                            <h2 class="title-1">Add Product</h2>
+                        </div>
+                    </div>
+                </div>
+                <br>
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <strong>Product</strong>
+                                <small> Form</small>
+                            </div>
+                            <div class="card-body card-block">
+                                <form method="post" enctype="multipart/form-data">
+                                    {% csrf_token %}
+                                    
+                                    <div class="form-group">
+                                        <label class="form-control-label">Category</label>
+                                        {{ form.category }}
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-control-label">Name (Uz)</label>
+                                        {{ form.name_uz }}
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-control-label">Name (Ru)</label>
+                                        {{ form.name_ru }}
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-control-label">Name (En)</label>
+                                        {{ form.name_en }}
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-control-label">Description (Uz)</label>
+                                        {{ form.description_uz }}
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-control-label">Description (Ru)</label>
+                                        {{ form.description_ru }}
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-control-label">Description (En)</label>
+                                        {{ form.description_en }}
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-control-label">Price</label>
+                                        {{ form.price }}
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-control-label">Image</label>
+                                        {{ form.image }}
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-control-label">Type</label>
+                                        {{ form.type }}
+                                    </div>
+
+                                    {% if model %}
+                                        <button type="submit" class="btn btn-warning btn-md">Save</button>
+                                    {% else %}
+                                        <button type="submit" class="btn btn-success btn-md">Add</button>
+                                    {% endif %}
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- END MAIN CONTENT-->
+    <!-- END PAGE CONTAINER-->
+</div>
+{% endblock %}
